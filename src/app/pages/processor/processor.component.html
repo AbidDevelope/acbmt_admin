@@ -1,0 +1,65 @@
+<div class="container-fluid">
+    <h4 class="c-grey-900 mT-10 mB-30">Processor</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="bgc-white bd bdrs-3 p-20 mB-20">
+                <a routerLink="/admin/processor/add" class="btn btn-success float-end"><i class="ti-plus"></i> Add</a>
+                <h4 class="c-grey-900 mB-20">Processor List</h4>
+                <app-table [tableColumns]="tableColumns" [tableData]="tableData">
+                    <ng-template let-row>
+                        <div class="peers mR-15">
+                            <div class="peer">
+                                <a class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5" data-toggle="tooltip" title="view" (click)="viewProcessorDetails(row, row.id)" data-bs-toggle="modal" data-bs-target="#processorViewModal">
+                                    <i class="ti-eye"></i>
+                                </a>
+                            </div>
+                            <div class="peer">
+                                <a [routerLink]="['/admin/processor/edit/', row.id]" class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5" data-toggle="tooltip" title="edit">
+                                    <i class="ti-pencil"></i>
+                                </a>
+                            </div>
+                            <div class="peer">
+                                <a (click)="deleteProcessor(row.id)" class="td-n c-red-500 cH-blue-500 fsz-md p-5" data-toggle="tooltip" title="delete">
+                                    <i class="ti-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </ng-template>
+                </app-table>
+
+                <!-- Modal -->
+                <div class="modal fade" id="processorViewModal" tabindex="-1" aria-labelledby="processorViewModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="processorViewModalLabel">Processor Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p>
+                                            <b>Id : </b> {{ selectedProcessor?.id }}<br>
+                                            <b>Family : </b> {{ selectedProcessor?.family }}<br>
+                                            <b>Model : </b> {{ selectedProcessor?.model }}
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p>
+                                            <b>Core : </b> {{ selectedProcessor?.core }}<br>
+                                            <b>Thread : </b> {{ selectedProcessor?.thread }}<br>
+                                            <b>Frequency : </b> {{ selectedProcessor?.frequency }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

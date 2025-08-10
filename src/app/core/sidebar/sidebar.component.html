@@ -1,0 +1,53 @@
+<!-- #Left Sidebar ==================== -->
+<div class="sidebar">
+    <div class="sidebar-inner">
+        <!-- ### $Sidebar Header ### -->
+        <div class="sidebar-logo">
+            <div class="peers ai-c fxw-nw">
+                <div class="peer peer-greed">
+                    <a class="sidebar-link td-n" routerLink="/admin">
+                        <div class="peers ai-c fxw-nw">
+                            <div class="peer">
+                                <div class="logo">
+                                    <img src="assets/static/images/logo.png" alt="">
+                                </div>
+                            </div>
+                            <div class="peer peer-greed">
+                                <h5 class="lh-1 mB-0 logo-text">Acbmt</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="peer">
+                    <div class="mobile-toggle sidebar-toggle">
+                        <a href="" class="td-n">.
+                            <i class="ti-arrow-circle-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Menu -->
+        <ul class="sidebar-menu scrollable pos-r">
+            <li *ngFor="let item of menuSidebar" class="nav-item" [ngClass]="{'dropdown': item.sub_menu}">
+                <a class="sidebar-link" (click)="toggleDropdown(item)" [routerLink]="item.link ? item.link : null">
+                    <span class="icon-holder">
+                        <i [class]="item.icon"></i>
+                    </span>
+                    <span class="title">{{ item.menu }}</span>
+                    <span *ngIf="item.sub_menu" class="arrow">
+                        <i [class.ti-angle-down]="item.isOpen" [class.ti-angle-right]="!item.isOpen"></i>
+                    </span>
+                </a>
+        
+                <ul *ngIf="item.sub_menu && item.isOpen" class="dropdown-menu">
+                    <li *ngFor="let sub of item.sub_menu">
+                        <a class="sidebar-link" [routerLink]="sub.link">{{ sub.menu }}</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+        
+    </div>
+</div>

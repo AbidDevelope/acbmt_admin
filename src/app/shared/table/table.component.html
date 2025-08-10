@@ -1,0 +1,31 @@
+<table class="table table-striped table-bordered" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th *ngFor="let processor of tableColumns">{{ processor.label }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- <tr *ngIf="tableData.length === 0">
+            <td class="text-center" [attr.colspan]="tableColumns.length + 1">No Record Available</td>
+        </tr> -->
+        <tr *ngFor="let row of tableData, let i = index">
+
+            <td *ngFor="let column of tableColumns">
+
+                <ng-container *ngIf="column.key === 'actions'; else defaultCell">
+                    <!-- Action buttons -->
+                    <ng-template *ngIf="contentTemplate" [ngTemplateOutlet]="contentTemplate" [ngTemplateOutletContext]="{ $implicit: row }"></ng-template>
+                </ng-container>
+                <ng-template #defaultCell>
+                    <ng-container *ngIf="column.key === 'id'">
+                        {{ i + 1 }}
+                        <!-- Sr. No with Index -->
+                    </ng-container>
+                    <ng-container *ngIf="column.key !== 'id'">
+                        {{ row[column.key] }}
+                    </ng-container>
+                </ng-template>
+            </td>
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,80 @@
+<div class="row gap-20 masonry pos-r">
+    <div class="masonry-item col-md-3"></div>
+    <div class="masonry-item col-md-6">
+        <div class="bgc-white p-20 bd">
+            <h5 class="c-grey-900">{{ isEditMode ? 'Edit IP Pool' : 'Add IP Pool'  }}</h5>
+            <div class="mT-30">
+                <form [formGroup]="ipPoolForm" (ngSubmit)="onSubmit()">
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label">IP Pool Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" formControlName="ipPoolName">
+                            <div *ngIf="ipPoolForm.get('ipPoolName')?.touched && ipPoolForm.get('ipPoolName')?.invalid" class="text-danger">
+                                <span *ngIf="ipPoolForm.get('ipPoolName')?.errors?.['required']">ip pool name is required</span>
+                            </div>
+                        </div>
+                        <div class=" mb-3 col-md-6 ">
+                            <label class="form-label">Net Mask<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" formControlName="netMask">
+                            <div *ngIf="ipPoolForm.get('netMask')?.touched && ipPoolForm.get('netMask')?.invalid" class="text-danger">
+                                <div *ngIf="ipPoolForm.get('netMask')?.errors?.['required']">net mask is required</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Server 1<span class="text-danger ">*</span></label>
+                            <input type="text" class="form-control" formControlName="nameServer1">
+                            <div *ngIf="ipPoolForm.get('nameServer1')?.touched && ipPoolForm.get('nameServer1')?.invalid" class="text-danger">
+                                <div *ngIf="ipPoolForm.get('nameServer1')?.errors?.['required']">server 1 is required</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3 ">
+                            <label class="form-label" for="inputModel2 ">Server 2<span class="text-danger ">*</span></label>
+                            <input type="text" class="form-control" formControlName="nameServer2">
+                            <div *ngIf="ipPoolForm.get('nameServer2')?.touched && ipPoolForm.get('nameServer2')?.invalid" class="text-danger">
+                                <div *ngIf="ipPoolForm.get('nameServer2')?.errors?.['required']">server 2 is required</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Routed Network<span class="text-danger ">*</span></label>
+                            <input type="text" class="form-control" formControlName="isRoutedNetwork">
+                            <div *ngIf="ipPoolForm.get('isRoutedNetwork')?.touched && ipPoolForm.get('isRoutedNetwork')?.invalid" class="text-danger">
+                                <div *ngIf="ipPoolForm.get('isRoutedNetwork')?.errors?.['required']">routed network is required</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3 ">
+                            <label class="form-label">Lan Tag<span class="text-danger ">*</span></label>
+                            <input type="text" class="form-control" formControlName="vLanTag">
+                            <div *ngIf="ipPoolForm.get('vLanTag')?.touched && ipPoolForm.get('vLanTag')?.invalid" class="text-danger">
+                                <div *ngIf="ipPoolForm.get('vLanTag')?.errors?.['required']">vLanTag is required</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Server ID<span class="text-danger ">*</span></label>
+                            <input type="text" class="form-control" formControlName="serverId">
+                            <div *ngIf="ipPoolForm.get('serverId')?.touched && ipPoolForm.get('serverId')?.invalid" class="text-danger">
+                                <div *ngIf="ipPoolForm.get('serverId')?.errors?.['required']">server id is required</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3 ">
+                            <label class="form-label">Gateway<span class="text-danger ">*</span></label>
+                            <input type="text" class="form-control" formControlName="gateway">
+                            <div *ngIf="ipPoolForm.get('gateway')?.touched && ipPoolForm.get('gateway')?.invalid" class="text-danger">
+                                <div *ngIf="ipPoolForm.get('gateway')?.errors?.['required']">gateway is required</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="peer ">
+                        <a routerLink="/admin/ip_pool" class="btn btn-danger btn-color ">Cancel</a>
+                        <button type="submit" class="btn cur-p btn-primary btn-color ms-3 " [disabled]="ipPoolForm.invalid">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

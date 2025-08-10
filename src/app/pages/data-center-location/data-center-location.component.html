@@ -1,0 +1,57 @@
+<div class="container-fluid">
+    <h4 class="c-grey-900 mT-10 mB-30">Data Center Location</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="bgc-white bd bdrs-3 p-20 mB-20">
+                <a routerLink="/admin/add-data-center-location" class="btn btn-success float-end"> <i class="ti-plus"></i> Add</a>
+                <h4 class="c-grey-900 mB-20">DC Location List</h4>
+                <app-table [tableData]="tableData" [tableColumns]="tableColumns">
+                    <ng-template let-row>
+                        <div class="peers mR-15">
+                            <div class="peer">
+                                <a [routerLink]="['/admin/edit-data-center-location/', row.id]" class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5">
+                                    <i class="ti-pencil"></i>
+                                </a>
+                            </div>
+                            <div class="peer">
+                                <a (click)="delete(row.id)" class="td-n c-red-500 cH-blue-500 fsz-md p-5">
+                                    <i class="ti-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </ng-template>
+                </app-table>
+                <!-- Modal -->
+                <div class="modal fade" id="dcLocationViewModal" tabindex="-1" aria-labelledby="dcLocationViewModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="dataCenterLocationViewModalLabel">Processor Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p>
+                                            <b>Id : </b> <br>
+                                            <b>Country Code : </b> <br>
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p>
+                                            <b>Name : </b> <br>
+                                            <b>ISO Code : </b> <br>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

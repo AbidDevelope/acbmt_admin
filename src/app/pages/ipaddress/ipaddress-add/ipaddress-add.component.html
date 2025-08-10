@@ -1,0 +1,67 @@
+<div class="row gap-20 masonry pos-r">
+    <div class="masonry-item col-md-3"></div>
+    <div class="masonry-item col-md-6">
+        <div class="bgc-white p-20 bd">
+            <h5 class="c-grey-900">{{ isEditMode ? 'Edit IPAddress' : 'Add IPAddress' }}</h5>
+            <div class="mT-30">
+                <form [formGroup]="IPAddressForm" (ngSubmit)="onSubmit()">
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+
+                            <label class="form-label" for="nameInput">Name</label>
+                            <input type="text" id="nameInput" class="form-control" formControlName="name">
+                            <div *ngIf="IPAddressForm.get('name')?.touched && IPAddressForm.get('name')?.invalid" class="text-danger">
+                                <span *ngIf="IPAddressForm.get('name')?.errors?.['required']">Name is Required</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label" for="macAddressInput">Mac Address</label>
+                            <input type="text" id="macAddressInput" class="form-control" formControlName="macAddress">
+                            <div *ngIf="IPAddressForm.get('macAddress')?.touched && IPAddressForm.get('macAddress')?.invalid" class="text-danger">
+                                <span *ngIf="IPAddressForm.get('macAddress')?.errors?.['required']">MacAddress is Required</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label" for="ipTypeIdSelect">IPTypeId</label>
+                            <select id="ipTypeIdSelect" formControlName="ipTypeId" class="form-control">
+                                <option value="">IP Type Id</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                            <div *ngIf="IPAddressForm.get('ipTypeId')?.touched && IPAddressForm.get('ipTypeId')?.invalid" class="text-danger">
+                                <span *ngIf="IPAddressForm.get('ipTypeId')?.errors?.['required']">IP Type ID is Required</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label" for="ipPoolIdSelect">IP Pool Id</label>
+                            <select id="ipPoolIdSelect" formControlName="ipPoolId" class="form-control">
+                                <option value="">IP Pool Id</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                            <div *ngIf="IPAddressForm.get('ipPoolId')?.touched && IPAddressForm.get('ipPoolId')?.invalid" class="text-danger">
+                                <span *ngIf="IPAddressForm.get('ipPoolId')?.errors?.['required']">IP Pool Id is Required</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="peer">
+                        <a routerLink="/admin/ipaddress" class="btn btn-danger btn-color">Cancel</a>
+                        <button type="submit" class="btn btn-primary btn-color ms-3" [disabled]="IPAddressForm.invalid"> add  </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

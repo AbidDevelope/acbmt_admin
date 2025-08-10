@@ -1,0 +1,27 @@
+<div class="container-fluid">
+    <h4 class="c-grey-900 mT-10 mB-30">State</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="bgc-white bd bdrs-3 p-20 mB-20">
+                <a routerLink="/admin/state/add" class="btn btn-success float-end"> <i class="ti-plus"></i> Add</a>
+                <h4 class="c-grey-900 mB-20">State List</h4>
+                <app-table [tableColumns]="tableColumns" [tableData]="tableData">
+                    <ng-template let-row>
+                        <div class=" peers mR-15 ">
+                            <div class="peer ">
+                                <a class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5 ">
+                                    <i class="ti-pencil "></i>
+                                </a>
+                            </div>
+                            <div class="peer ">
+                                <a (click)="deleteState(row)" class="td-n c-red-500 cH-blue-500 fsz-md p-5 ">
+                                    <i class="ti-trash "></i>
+                                </a>
+                            </div>
+                        </div>
+                    </ng-template>
+                </app-table>
+            </div>
+        </div>
+    </div>
+</div>
